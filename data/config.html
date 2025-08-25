@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GIZMO Configuration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: sans-serif; background: #282c34; color: #abb2bf; margin: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: #323842; padding: 20px; border-radius: 8px; }
+        h1, h2 { color: #61afef; border-bottom: 2px solid #61afef; padding-bottom: 10px; }
+        .form-grid { display: grid; grid-template-columns: 200px 1fr; gap: 15px; align-items: center; }
+        label { text-align: right; }
+        input[type=number] { width: 95%; padding: 8px; background: #21252b; color: #abb2bf; border: 1px solid #3e4451; border-radius: 5px; }
+        input[type=submit] { background: #98c379; color: #282c34; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-size: 1.1em; grid-column: 2; width: auto; }
+        input[type=submit]:hover { background: #85a969; }
+        .status-message { grid-column: 2; color: #98c379; font-weight: bold; }
+        .unsaved { color: #e5c07b; font-weight: bold; }
+        .nav-link { margin-top: 20px; }
+        a { color: #61afef; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>GIZMO Configuration</h1>
+        <div class="status-message">%STATUS_MESSAGE%</div>
+        <form action="/saveconfig" method="get">
+            <h2>Process Setpoints</h2>
+            <div class="form-grid">
+                <label for="heaterStop">Heater Stop Temp (&deg;C):</label>
+                <input type="number" id="heaterStop" name="heaterStop" step="0.1" value="%HEATER_STOP%">
+                
+                <label for="pumpStart">Pump Start Temp (&deg;C):</label>
+                <input type="number" id="pumpStart" name="pumpStart" step="0.1" value="%PUMP_START%">
+                
+                <label for="pumpStop">Pump Stop Temp (&deg;C):</label>
+                <input type="number" id="pumpStop" name="pumpStop" step="0.1" value="%PUMP_STOP%">
+                
+                <label for="latchDelay">Heater Latch Delay (ms):</label>
+                <input type="number" id="latchDelay" name="latchDelay" step="1000" value="%LATCH_DELAY%">
+            </div>
+            
+            <h2>Safety Setpoints</h2>
+            <div class="form-grid">
+                <label for="safetyMax">Max Safety Temp (&deg;C):</label>
+                <input type="number" id="safetyMax" name="safetyMax" step="0.1" value="%SAFETY_MAX%">
+            </div>
+
+            <br>
+            <div class="form-grid">
+                <div>Unsaved Changes: <span class="unsaved">%UNSAVED_CHANGES%</span></div>
+                <input type="submit" value="Save to Working Memory">
+            </div>
+        </form>
+        <div class="nav-link">
+            <p><a href="/test">Back to Simulation Page</a></p>
+        </div>
+    </div>
+</body>
+</html>

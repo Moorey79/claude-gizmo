@@ -1,0 +1,4 @@
+blue	blue	yellow	yellow	yellow
+pump	heat	cs		so		sck
+26		25		14		27		12
+blue	green	orange	yellow	brown

@@ -1,0 +1,57 @@
+#include "WiFiManager.h"
+#include <ESPAsyncWebServer.h>
+
+// Create module instances
+WiFiManager wifiMgr;
+AsyncWebServer server(80);
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println("GIZMO - Modular Version Starting...");
+  
+  // Initialize WiFi management
+  wifiMgr.init();
+  
+  // Setup WiFi routes
+  wifiMgr.setupRoutes(&server);
+  
+  // Add a simple status page for testing
+  server.on("/test", HTTP_GET, [](AsyncWebServerRequest *request){
+    String html = "<!DOCTYPE html>";
+    html += "<html><head><title>GIZMO Test</title></head><body>";
+    html += "<h1>GIZMO Modular Test</h1>";
+    html += "<p>WiFi Status: " + String(wifiMgr.isConnected() ? "Connected" : "Not Connected") + "</p>";
+    if (wifiMgr.isConnected()) {
+      html += "<p>SSID: " + wifiMgr.getSSID() + "</p>";
+      html += "<p>IP: " + wifiMgr.getIP() + "</p>";
+    }
+    html += "<p><a href='/'>WiFi Setup</a> | <a href='/app'>Main App</a></p>";
+    html += "</body></html>";
+    request->send(200, "text/html", html);
+  });
+  
+  // Start web server
+  server.begin();
+  Serial.println("Web server started");
+  
+  if (wifiMgr.isConnected()) {
+    Serial.println("Ready! Access at: http://" + wifiMgr.getIP() + "/test");
+  } else {
+    Serial.println("Ready! Connect to ESP32-WiFi-Setup and visit 192.168.4.1");
+  }
+}
+
+void loop() {
+  // Monitor WiFi connection
+  static unsigned long lastCheck = 0;
+  if (millis() - lastCheck > 30000) { // Check every 30 seconds
+    if (wifiMgr.isConnected()) {
+      Serial.println("WiFi OK: " + wifiMgr.getIP());
+    } else {
+      Serial.println("WiFi disconnected");
+    }
+    lastCheck = millis();
+  }
+  
+  delay(1000);
+}

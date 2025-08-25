@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GIZMO Simulation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv='refresh' content='5'>
+    <style>
+        body { font-family: sans-serif; background: #282c34; color: #abb2bf; margin: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: #323842; padding: 20px; border-radius: 8px; }
+        h1, h2 { color: #61afef; border-bottom: 2px solid #61afef; padding-bottom: 10px; }
+        .status-grid, .control-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; margin-bottom: 20px; }
+        .status-item, .control-item { background: #282c34; padding: 10px; border-radius: 5px; }
+        .status-item strong { color: #98c379; }
+        .on { color: #98c379; font-weight: bold; }
+        .off { color: #e06c75; font-weight: bold; }
+        .emergency { color: #e45649; font-weight: bold; font-size: 1.2em; }
+        button, input[type=submit] { background: #61afef; color: #282c34; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-size: 1em; width: 100%; }
+        button:hover, input[type=submit]:hover { background: #528ab9; }
+        input[type=number] { width: calc(100% - 22px); padding: 10px; background: #21252b; color: #abb2bf; border: 1px solid #3e4451; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>GIZMO Simulation Control</h1>
+        
+        <h2>System Status</h2>
+        <div class="status-grid">
+            <div class="status-item">Process State: <strong class="%STATE_CLASS%">%PROCESS_STATE%</strong></div>
+            <div class="status-item">Heater: <span class="%HEATER_STATE_CLASS%">%HEATER_STATE%</span></div>
+            <div class="status-item">Real Sensor Temp: <strong>%REAL_TEMP% &deg;C</strong></div>
+            <div class="status-item">Pump: <span class="%PUMP_STATE_CLASS%">%PUMP_STATE%</span></div>
+            <div class="status-item">System Temp (Override): <strong>%OVERRIDE_TEMP% &deg;C</strong> (%OVERRIDE_ACTIVE%)</div>
+            <div class="status-item">Safety Mode: <span class="%SAFETY_STATE_CLASS%">%SAFETY_STATE%</span></div>
+        </div>
+
+        <h2>Simulation Controls</h2>
+        <div class="control-grid">
+            <div class="control-item">
+                <form action="/settemp" method="get">
+                    <label for="temp">Set Override Temp (&deg;C):</label><br>
+                    <input type="number" id="temp" name="temp" step="0.1" required><br><br>
+                    <input type="submit" value="Set Temperature">
+                </form>
+            </div>
+            <div class="control-item" style="display: flex; align-items: center;">
+                <button onclick="location.href='/cleartemp'">Clear Override</button>
+            </div>
+        </div>
+
+        <h2>Process Controls</h2>
+        <div class="control-grid">
+            <div class="control-item"><button onclick="location.href='/start'">Start Process</button></div>
+            <div class="control-item"><button onclick="location.href='/stop'">Stop Process</button></div>
+            <div class="control-item"><button onclick="location.href='/reset'" style="background:#e06c75;">Reset Safety</button></div>
+        </div>
+    </div>
+</body>
+</html>
